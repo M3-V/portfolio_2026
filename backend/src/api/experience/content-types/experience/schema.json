@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "experiences",
+  "info": {
+    "singularName": "experience",
+    "pluralName": "experiences",
+    "displayName": "Expérience",
+    "description": "Parcours et expériences professionnelles"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "poste": {
+      "type": "string",
+      "required": true
+    },
+    "entreprise": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "dateDebut": {
+      "type": "date",
+      "required": true
+    },
+    "dateFin": {
+      "type": "date"
+    },
+    "enCours": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "formations",
+  "info": {
+    "singularName": "formation",
+    "pluralName": "formations",
+    "displayName": "Formation",
+    "description": "Parcours académique et formations"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "diplome": {
+      "type": "string",
+      "required": true
+    },
+    "ecole": {
+      "type": "string",
+      "required": true
+    },
+    "dateDebut": {
+      "type": "date",
+      "required": true
+    },
+    "dateFin": {
+      "type": "date"
+    },
+    "description": {
+      "type": "richtext"
+    }
+  }
+}

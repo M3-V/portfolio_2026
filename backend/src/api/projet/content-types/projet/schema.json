@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "projets",
+  "info": {
+    "singularName": "projet",
+    "pluralName": "projets",
+    "displayName": "Projet",
+    "description": "Les réalisations du portfolio"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "titre": {
+      "type": "string",
+      "required": true
+    },
+    "resume": {
+      "type": "text",
+      "required": true
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "date": {
+      "type": "date"
+    },
+    "categorie": {
+      "type": "enumeration",
+      "enum": [
+        "Recherche UX",
+        "Audit UX",
+        "UX Design",
+        "UI Design",
+        "Prototypage",
+        "UX Writing"
+      ]
+    },
+    "galerie": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": ["images"]
+    }
+  }
+}

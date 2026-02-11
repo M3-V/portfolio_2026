@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "competences",
+  "info": {
+    "singularName": "competence",
+    "pluralName": "competences",
+    "displayName": "Compétence",
+    "description": "Compétences et savoir-faire"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "categorie": {
+      "type": "enumeration",
+      "enum": [
+        "Outils",
+        "Recherche",
+        "Méthodologies",
+        "Soft Skills",
+        "Techniques"
+      ]
+    },
+    "niveau": {
+      "type": "enumeration",
+      "enum": [
+        "Débutant",
+        "Intermédiaire",
+        "Avancé",
+        "Expert"
+      ]
+    }
+  }
+}
