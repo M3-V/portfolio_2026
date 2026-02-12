@@ -1,0 +1,92 @@
+---
+import { fetchStrapi } from '../lib/strapi';
+import '../styles/global.css';
+
+const experiences = await fetchStrapi('experiences');
+
+function formatDate(date: string | null) {
+	if (!date) return '';
+	return new Date(date).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' }).toUpperCase();
+}
+---
+
+<html lang="fr">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<title>Portfolio</title>
+	</head>
+	<body class="bg-white font-mono text-black min-h-screen p-8 md:p-16 max-w-2xl mx-auto">
+
+		<!-- Header technique -->
+		<header class="border-b border-black pb-4 mb-12">
+			<p class="text-[10px] tracking-[0.3em] text-gray-400 uppercase">Document ref. — Portfolio / Expériences</p>
+			<h1 class="text-3xl md:text-5xl font-bold uppercase tracking-tight mt-2">Expériences</h1>
+			<p class="text-[10px] tracking-[0.3em] text-gray-400 uppercase mt-1">FIG.001 ———— Parcours professionnel</p>
+		</header>
+
+		<!-- Timeline -->
+		<section class="relative ml-4 md:ml-12">
+
+			<!-- Ligne verticale -->
+			<div class="absolute left-0 top-0 bottom-0 w-px bg-blueprint"></div>
+
+			{experiences.map((exp: any, index: number) => (
+				<article class="relative pl-8 md:pl-16 pb-16 group">
+
+					<!-- Point sur la timeline -->
+					<div class="absolute left-0 top-1 w-2 h-2 bg-blueprint -translate-x-[3.5px]"></div>
+
+					<!-- Ligne horizontale de repère -->
+					<div class="absolute left-2 top-[9px] w-4 md:w-10 h-px bg-blueprint"></div>
+
+					<!-- Numéro de figure -->
+					<span class="text-[10px] text-blueprint tracking-[0.2em] block mb-3">
+						FIG.{String(index + 1).padStart(3, '0')}
+					</span>
+
+					<!-- Fiche -->
+					<div class="border border-black p-6 md:p-8 relative">
+
+						<!-- Croix de repère coin supérieur droit -->
+						<div class="absolute -top-1.5 -right-1.5 text-blueprint text-[10px] leading-none">+</div>
+						<!-- Croix de repère coin inférieur gauche -->
+						<div class="absolute -bottom-1.5 -left-1.5 text-blueprint text-[10px] leading-none">+</div>
+
+						<!-- Poste -->
+						<h2 class="text-lg md:text-2xl font-bold uppercase tracking-wide">{exp.poste}</h2>
+
+						<!-- Entreprise avec ligne de repère -->
+						<p class="text-sm text-gray-500 mt-2 flex items-center gap-2">
+							<span class="text-blueprint">———→</span>
+							<span class="uppercase tracking-[0.15em]">{exp.entreprise}</span>
+						</p>
+
+						<!-- Dates -->
+						<div class="mt-4 pt-4 border-t border-dashed border-gray-300 flex gap-8 text-[11px] tracking-[0.2em] text-gray-400">
+							<span>DÉBUT: {formatDate(exp.dateDebut)}</span>
+							<span>FIN: {exp.enCours ? 'EN COURS' : formatDate(exp.dateFin)}</span>
+						</div>
+
+						<!-- Description -->
+						{exp.description && (
+							<div class="mt-4 pt-4 border-t border-gray-200 text-sm text-gray-600 leading-relaxed" set:html={exp.description} />
+						)}
+					</div>
+				</article>
+			))}
+
+			<!-- Fin de timeline -->
+			<div class="absolute left-0 bottom-0 w-2 h-px bg-blueprint -translate-x-[3.5px]"></div>
+
+		</section>
+
+		<!-- Footer technique -->
+		<footer class="border-t border-black mt-8 pt-4 text-[10px] tracking-[0.3em] text-gray-400 uppercase flex justify-between">
+			<span>Document généré — {new Date().getFullYear()}</span>
+			<span>Page 1/1</span>
+		</footer>
+
+	</body>
+</html>

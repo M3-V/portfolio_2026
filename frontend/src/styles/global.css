@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+@theme {
+  --font-mono: 'Space Mono', monospace;
+  --color-blueprint: #0000FF;
+}
+
+body {
+  background-image:
+    linear-gradient(rgba(0, 0, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
