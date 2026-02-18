@@ -1,13 +1,6 @@
 ---
-import { fetchStrapi } from '../lib/strapi';
 import '../styles/global.css';
-
-const experiences = await fetchStrapi('experiences');
-
-function formatDate(date: string | null) {
-	if (!date) return '';
-	return new Date(date).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' }).toUpperCase();
-}
+import UxExplodedView from '../components/UxExplodedView.astro';
 ---
 
 <html lang="fr">
@@ -15,78 +8,80 @@ function formatDate(date: string | null) {
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
-		<title>Portfolio</title>
+		<title>Portfolio — UX Designer</title>
 	</head>
-	<body class="bg-white font-mono text-black min-h-screen p-8 md:p-16 max-w-2xl mx-auto">
+	<body class="bg-white font-mono text-black min-h-screen">
 
-		<!-- Header technique -->
-		<header class="border-b border-black pb-4 mb-12">
-			<p class="text-[10px] tracking-[0.3em] text-gray-400 uppercase">Document ref. — Portfolio / Expériences</p>
-			<h1 class="text-3xl md:text-5xl font-bold uppercase tracking-tight mt-2">Expériences</h1>
-			<p class="text-[10px] tracking-[0.3em] text-gray-400 uppercase mt-1">FIG.001 ———— Parcours professionnel</p>
-		</header>
+		<!-- Hero Section -->
+		<section class="min-h-screen flex items-center px-8 md:px-16 lg:px-24">
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center w-full max-w-7xl mx-auto">
 
-		<!-- Timeline -->
-		<section class="relative ml-4 md:ml-12">
+				<!-- Gauche : Texte -->
+				<div class="relative">
 
-			<!-- Ligne verticale -->
-			<div class="absolute left-0 top-0 bottom-0 w-px bg-blueprint"></div>
+					<!-- Référence document -->
+					<p class="text-[10px] tracking-[0.3em] text-gray-400 uppercase mb-6">
+						REF.001 ———— Portfolio
+					</p>
 
-			{experiences.map((exp: any, index: number) => (
-				<article class="relative pl-8 md:pl-16 pb-16 group">
+					<!-- Titre principal -->
+					<h1 class="text-4xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-none">
+						UX
+						<br/>
+						<span class="text-blueprint">DESIGNER</span>
+					</h1>
 
-					<!-- Point sur la timeline -->
-					<div class="absolute left-0 top-1 w-2 h-2 bg-blueprint -translate-x-[3.5px]"></div>
-
-					<!-- Ligne horizontale de repère -->
-					<div class="absolute left-2 top-[9px] w-4 md:w-10 h-px bg-blueprint"></div>
-
-					<!-- Numéro de figure -->
-					<span class="text-[10px] text-blueprint tracking-[0.2em] block mb-3">
-						FIG.{String(index + 1).padStart(3, '0')}
-					</span>
-
-					<!-- Fiche -->
-					<div class="border border-black p-6 md:p-8 relative">
-
-						<!-- Croix de repère coin supérieur droit -->
-						<div class="absolute -top-1.5 -right-1.5 text-blueprint text-[10px] leading-none">+</div>
-						<!-- Croix de repère coin inférieur gauche -->
-						<div class="absolute -bottom-1.5 -left-1.5 text-blueprint text-[10px] leading-none">+</div>
-
-						<!-- Poste -->
-						<h2 class="text-lg md:text-2xl font-bold uppercase tracking-wide">{exp.poste}</h2>
-
-						<!-- Entreprise avec ligne de repère -->
-						<p class="text-sm text-gray-500 mt-2 flex items-center gap-2">
-							<span class="text-blueprint">———→</span>
-							<span class="uppercase tracking-[0.15em]">{exp.entreprise}</span>
-						</p>
-
-						<!-- Dates -->
-						<div class="mt-4 pt-4 border-t border-dashed border-gray-300 flex gap-8 text-[11px] tracking-[0.2em] text-gray-400">
-							<span>DÉBUT: {formatDate(exp.dateDebut)}</span>
-							<span>FIN: {exp.enCours ? 'EN COURS' : formatDate(exp.dateFin)}</span>
-						</div>
-
-						<!-- Description -->
-						{exp.description && (
-							<div class="mt-4 pt-4 border-t border-gray-200 text-sm text-gray-600 leading-relaxed" set:html={exp.description} />
-						)}
+					<!-- Ligne de séparation technique -->
+					<div class="flex items-center gap-3 my-8">
+						<div class="w-12 h-px bg-blueprint"></div>
+						<span class="text-[10px] text-blueprint tracking-[0.2em]">SPEC.001</span>
+						<div class="flex-1 h-px bg-gray-200"></div>
 					</div>
-				</article>
-			))}
 
-			<!-- Fin de timeline -->
-			<div class="absolute left-0 bottom-0 w-2 h-px bg-blueprint -translate-x-[3.5px]"></div>
+					<!-- Sous-titre -->
+					<p class="text-sm md:text-base text-gray-600 leading-relaxed max-w-md">
+						Concevoir des expériences centrées sur l'humain.
+						<br/>
+						Recherche, prototypage et design d'interfaces.
+					</p>
 
+					<!-- Tags techniques -->
+					<div class="flex flex-wrap gap-3 mt-8">
+						<span class="border border-black px-3 py-1 text-[10px] tracking-[0.2em] uppercase">Research</span>
+						<span class="border border-black px-3 py-1 text-[10px] tracking-[0.2em] uppercase">Wireframe</span>
+						<span class="border border-blueprint text-blueprint px-3 py-1 text-[10px] tracking-[0.2em] uppercase">UI Design</span>
+						<span class="border border-black px-3 py-1 text-[10px] tracking-[0.2em] uppercase">Prototype</span>
+					</div>
+
+					<!-- CTA -->
+					<div class="mt-12 flex items-center gap-6">
+						<a href="/experiences" class="bg-black text-white px-6 py-3 text-[11px] tracking-[0.2em] uppercase hover:bg-blueprint transition-colors">
+							Voir le parcours ———→
+						</a>
+						<span class="text-[10px] text-gray-400 tracking-[0.2em]">SCROLL.↓</span>
+					</div>
+
+					<!-- Coordonnées techniques en bas -->
+					<div class="mt-16 pt-4 border-t border-dashed border-gray-300 flex gap-8 text-[10px] tracking-[0.2em] text-gray-400">
+						<span>X: 48.8566° N</span>
+						<span>Y: 2.3522° E</span>
+						<span>STATUS: DISPONIBLE</span>
+					</div>
+				</div>
+
+				<!-- Droite : Illustration technique -->
+				<div class="relative">
+					<!-- Croix de repère -->
+					<div class="absolute -top-3 -left-3 text-blueprint text-[10px] leading-none">+</div>
+					<div class="absolute -top-3 -right-3 text-blueprint text-[10px] leading-none">+</div>
+					<div class="absolute -bottom-3 -left-3 text-blueprint text-[10px] leading-none">+</div>
+					<div class="absolute -bottom-3 -right-3 text-blueprint text-[10px] leading-none">+</div>
+
+					<UxExplodedView />
+				</div>
+
+			</div>
 		</section>
-
-		<!-- Footer technique -->
-		<footer class="border-t border-black mt-8 pt-4 text-[10px] tracking-[0.3em] text-gray-400 uppercase flex justify-between">
-			<span>Document généré — {new Date().getFullYear()}</span>
-			<span>Page 1/1</span>
-		</footer>
 
 	</body>
 </html>
